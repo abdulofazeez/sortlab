@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SortLab — an interactive sorting algorithm visualizer. Watch Bubble Sort, Selection Sort, Merge Sort, and Quick Sort animate in real-time.">
+  <title>SortLab — Sorting Algorithm Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>SortLab</h1>
+      </div>
+      <p class="tagline">Interactive Sorting Algorithm Visualizer</p>
+    </header>
+
+    <div class="controls-panel">
+      <div class="control-group">
+        <label for="algorithm-select">Algorithm</label>
+        <select id="algorithm-select">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="size-slider">Array Size: <span id="size-value">50</span></label>
+        <input type="range" id="size-slider" min="10" max="150" value="50">
+      </div>
+
+      <div class="control-group">
+        <label for="speed-slider">Speed: <span id="speed-value">50</span></label>
+        <input type="range" id="speed-slider" min="1" max="100" value="50">
+      </div>
+
+      <div class="control-group buttons">
+        <button id="shuffle-btn" class="btn btn-secondary">
+          <span class="btn-icon">🔀</span> Shuffle
+        </button>
+        <button id="start-btn" class="btn btn-primary">
+          <span class="btn-icon">▶</span> Start
+        </button>
+        <button id="stop-btn" class="btn btn-danger" disabled>
+          <span class="btn-icon">⏹</span> Stop
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-label">Comparisons</span>
+        <span class="stat-value" id="comparisons">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Swaps</span>
+        <span class="stat-value" id="swaps">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="elapsed-time">0.00s</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Status</span>
+        <span class="stat-value" id="status">Ready</span>
+      </div>
+    </div>
+
+    <div class="visualizer-container">
+      <div class="bars-container" id="bars-container"></div>
+    </div>
+
+    <footer class="footer">
+      <p>Built with vanilla JavaScript · <a href="https://github.com/abdulazeez" target="_blank">GitHub</a></p>
+    </footer>
+  </div>
+
+  <script src="js/algorithms.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
